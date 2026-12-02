@@ -131,3 +131,15 @@ export async function deleteEvent(formData: FormData) {
   await prisma.event.delete({ where: { id } });
   revalidate(id);
 }
+
+export async function deleteEventAttendee(formData: FormData) {
+  await verifyAdminSession();
+
+  const id = String(formData.get("id") ?? "");
+  const eventId = String(formData.get("eventId") ?? "");
+  if (!id) return;
+
+  await prisma.eventAttendee.deleteMany({ where: { id } });
+  revalidate(eventId);
+  if (eventId) revalidatePath(`/admin/events/${eventId}`);
+}

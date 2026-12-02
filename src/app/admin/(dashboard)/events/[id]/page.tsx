@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
 import { prisma } from "@/lib/prisma";
+import ConfirmDeleteButton from "../../../confirm-delete-button";
+import { deleteEventAttendee } from "../actions";
 import {
   Table,
   TableBody,
@@ -48,6 +50,7 @@ export default async function AdminEventAttendeesPage({ params }: { params: Prom
               <TableHead className="text-white/70">Nom</TableHead>
               <TableHead className="text-white/70">Email</TableHead>
               <TableHead className="text-white/70">Inscrit le</TableHead>
+              <TableHead className="text-white/70">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -58,12 +61,22 @@ export default async function AdminEventAttendeesPage({ params }: { params: Prom
                 <TableCell className="text-sm text-white/70">
                   {attendee.createdAt.toLocaleDateString("fr-FR")} · {attendee.createdAt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
                 </TableCell>
+                <TableCell>
+                  <ConfirmDeleteButton
+                    action={deleteEventAttendee}
+                    fields={{ id: attendee.id, eventId: event.id }}
+                    title="Retirer cet inscrit ?"
+                    description={`${attendee.name} (${attendee.email}) sera retiré de l'événement.`}
+                    label="Retirer"
+                    successMessage="Inscrit retiré."
+                  />
+                </TableCell>
               </TableRow>
             ))}
 
             {event.attendees.length === 0 && (
               <TableRow className="border-white/10">
-                <TableCell colSpan={3} className="text-center text-white/50">
+                <TableCell colSpan={4} className="text-center text-white/50">
                   Aucune inscription pour le moment.
                 </TableCell>
               </TableRow>

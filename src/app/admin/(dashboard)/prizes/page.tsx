@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -9,11 +8,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { normalizeWheel } from "@/lib/wheel";
 
 import PrizeDialog from "./prize-dialog";
+import ConfirmDeleteButton from "../../confirm-delete-button";
 import { deletePrize } from "./actions";
 
 const TABS = [
@@ -95,14 +94,13 @@ export default async function AdminPrizesPage({
                   <TableCell>
                     <div className="flex flex-wrap gap-1.5">
                       <PrizeDialog mode="edit" wheel={wheel} prize={prize} />
-                      <form action={deletePrize}>
-                        <input type="hidden" name="id" value={prize.id} />
-                        <input type="hidden" name="wheel" value={wheel} />
-                        <Button type="submit" size="sm" variant="destructive">
-                          <Trash2 className="mr-1.5 size-3.5" />
-                          Supprimer
-                        </Button>
-                      </form>
+                      <ConfirmDeleteButton
+                        action={deletePrize}
+                        fields={{ id: prize.id, wheel }}
+                        title="Supprimer ce lot ?"
+                        description={`« ${prize.label} » sera retiré de la roue.`}
+                        successMessage="Lot supprimé."
+                      />
                     </div>
                   </TableCell>
                 </TableRow>

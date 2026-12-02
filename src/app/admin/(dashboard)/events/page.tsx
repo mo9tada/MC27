@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Users, Trash2 } from "lucide-react";
+import { Users } from "lucide-react";
 
 import { prisma } from "@/lib/prisma";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -14,6 +13,7 @@ import {
 } from "@/components/ui/table";
 
 import EventDialog, { type EventDialogData } from "./event-dialog";
+import ConfirmDeleteButton from "../../confirm-delete-button";
 import { deleteEvent } from "./actions";
 
 function toLocalInput(date: Date) {
@@ -102,13 +102,13 @@ export default async function AdminEventsPage() {
                   <TableCell>
                     <div className="flex flex-wrap gap-1.5">
                       <EventDialog mode="edit" event={data} />
-                      <form action={deleteEvent}>
-                        <input type="hidden" name="id" value={event.id} />
-                        <Button type="submit" size="sm" variant="destructive">
-                          <Trash2 className="mr-1.5 size-3.5" />
-                          Supprimer
-                        </Button>
-                      </form>
+                      <ConfirmDeleteButton
+                        action={deleteEvent}
+                        fields={{ id: event.id }}
+                        title="Supprimer cet événement ?"
+                        description={`« ${event.title} » et ses inscriptions seront supprimés.`}
+                        successMessage="Événement supprimé."
+                      />
                     </div>
                   </TableCell>
                 </TableRow>

@@ -10,14 +10,27 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { toggleRedeemed } from "./actions";
+import ConfirmDeleteButton from "../../confirm-delete-button";
+import { deleteRedeemedWheelSpins, deleteWheelSpin, toggleRedeemed } from "./actions";
 
 export default async function AdminWheelPage() {
   const spins = await prisma.wheelSpin.findMany({ orderBy: { createdAt: "desc" } });
+  const redeemedCount = spins.filter((s) => s.redeemed).length;
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 space-y-6 duration-500">
-      <h1 className="text-3xl font-semibold tracking-tight">Gains de la roue</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-semibold tracking-tight">Gains de la roue</h1>
+        {redeemedCount > 0 && (
+          <ConfirmDeleteButton
+            action={deleteRedeemedWheelSpins}
+            label={`Supprimer les coupons utilisés (${redeemedCount})`}
+            title="Supprimer tous les coupons utilisés ?"
+            description={`${redeemedCount} coupon(s) déjà utilisé(s) seront supprimés.`}
+            successMessage="Coupons utilisés supprimés."
+          />
+        )}
+      </div>
 
       <div className="animate-in fade-in overflow-hidden rounded-xl border border-white/10 bg-[#102c4e]/60 backdrop-blur duration-500">
         <Table>
@@ -53,13 +66,22 @@ export default async function AdminWheelPage() {
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  <form action={toggleRedeemed}>
-                    <input type="hidden" name="id" value={spin.id} />
-                    <input type="hidden" name="redeemed" value={String(spin.redeemed)} />
-                    <Button type="submit" size="sm" variant="outline">
-                      Marquer comme {spin.redeemed ? "non utilisé" : "utilisé"}
-                    </Button>
-                  </form>
+                  <div className="flex flex-wrap gap-1.5">
+                    <form action={toggleRedeemed}>
+                      <input type="hidden" name="id" value={spin.id} />
+                      <input type="hidden" name="redeemed" value={String(spin.redeemed)} />
+                      <Button type="submit" size="sm" variant="outline">
+                        Marquer comme {spin.redeemed ? "non utilisé" : "utilisé"}
+                      </Button>
+                    </form>
+                    <ConfirmDeleteButton
+                      action={deleteWheelSpin}
+                      fields={{ id: spin.id }}
+                      title="Supprimer ce coupon ?"
+                      description={`${spin.code} · ${spin.prize} (${spin.name}).`}
+                      successMessage="Coupon supprimé."
+                    />
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
