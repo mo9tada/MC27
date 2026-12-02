@@ -41,7 +41,7 @@ export default function BackgroundVideo() {
       lastTime = video.currentTime;
     }, 3000);
 
-    const gestureEvents = ["pointerdown", "touchstart", "keydown"] as const;
+    const gestureEvents = ["pointerdown", "touchstart", "touchend", "click", "keydown"] as const;
 
     video.addEventListener("ended", onEnded);
     video.addEventListener("pause", tryPlay);
@@ -65,7 +65,7 @@ export default function BackgroundVideo() {
   return (
     <video
       ref={videoRef}
-      className="h-full w-full object-cover"
+      className="bg-video h-full w-full object-cover"
       poster="/bg-poster.jpg"
       autoPlay
       muted

@@ -128,3 +128,15 @@
     @apply font-sans;
   }
 }
+/* Background video: hide iOS Safari's native big ▶ overlay. It appears when
+   autoplay is blocked (e.g. Low Power Mode) and can't be tapped anyway since
+   the background ignores pointer events. BackgroundVideo starts playback on
+   the visitor's first tap instead; until then the poster image shows. */
+.bg-video::-webkit-media-controls,
+.bg-video::-webkit-media-controls-panel,
+.bg-video::-webkit-media-controls-overlay-play-button,
+.bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
