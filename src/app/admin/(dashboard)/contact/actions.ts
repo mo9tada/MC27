@@ -40,3 +40,24 @@ export async function replyToContactMessage(
   revalidatePath("/admin/contact");
   return { success: true };
 }
+
+export async function deleteContactMessage(formData: FormData) {
+  await verifyAdminSession();
+
+  const id = String(formData.get("id") ?? "");
+  if (!id) {
+    return;
+  }
+
+  await prisma.contactMessage.deleteMany({ where: { id } });
+  revalidatePath("/admin/contact");
+  revalidatePath("/admin");
+}
+
+export async function deleteAnsweredContactMessages() {
+  await verifyAdminSession();
+
+  await prisma.contactMessage.deleteMany({ where: { status: "answered" } });
+  revalidatePath("/admin/contact");
+  revalidatePath("/admin");
+}

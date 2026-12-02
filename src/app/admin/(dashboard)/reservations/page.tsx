@@ -10,7 +10,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { updateReservationStatus } from "./actions";
+import ConfirmDeleteButton from "../../confirm-delete-button";
+import { deleteCancelledReservations, deleteReservation, updateReservationStatus } from "./actions";
 
 const statusVariant: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
   pending: "outline",
@@ -36,10 +37,22 @@ export default async function AdminReservationsPage() {
   const reservations = await prisma.reservation.findMany({
     orderBy: { date: "desc" },
   });
+  const cancelledCount = reservations.filter((r) => r.status === "cancelled").length;
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 space-y-6 duration-500">
-      <h1 className="text-3xl font-semibold tracking-tight">Réservations</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-semibold tracking-tight">Réservations</h1>
+        {cancelledCount > 0 && (
+          <ConfirmDeleteButton
+            action={deleteCancelledReservations}
+            label={`Supprimer les annulées (${cancelledCount})`}
+            title="Supprimer toutes les réservations annulées ?"
+            description={`${cancelledCount} réservation(s) annulée(s) seront supprimées.`}
+            successMessage="Réservations annulées supprimées."
+          />
+        )}
+      </div>
 
       <div className="animate-in fade-in overflow-hidden rounded-xl border border-white/10 bg-[#102c4e]/60 backdrop-blur duration-500">
         <Table>
@@ -93,6 +106,13 @@ export default async function AdminReservationsPage() {
                         </Button>
                       </form>
                     ))}
+                    <ConfirmDeleteButton
+                      action={deleteReservation}
+                      fields={{ id: reservation.id }}
+                      title="Supprimer cette réservation ?"
+                      description={`${reservation.name} · ${reservation.date.toLocaleDateString("fr-FR")} ${reservation.time}.`}
+                      successMessage="Réservation supprimée."
+                    />
                   </div>
                 </TableCell>
               </TableRow>
