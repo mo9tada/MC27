@@ -1,8 +1,11 @@
+import BackgroundVideo from "./background-video";
+
 // Persistent, route-independent background. Rendered ONCE in the root layout so
 // it never unmounts between navigations — page transitions stay instant with no
-// video reload/poster-flash. Plain markup (no hooks) so it stays a Server
-// Component and ships zero client JS. Sits at the very back (-z-40); each page's
-// gradient overlay (see VideoBackground) paints on top at -z-10.
+// video reload/poster-flash. The wrapper stays a Server Component; only the
+// small BackgroundVideo keep-alive (see that file) ships client JS. Sits at
+// the very back (-z-40); each page's gradient overlay (see VideoBackground)
+// paints on top at -z-10.
 //
 // Scroll stability:
 // - h-lvh (large viewport height) instead of h-full: on mobile the browser
@@ -18,17 +21,7 @@ export default function SiteBackground() {
       aria-hidden
       className="pointer-events-none fixed inset-x-0 top-0 -z-[40] h-lvh w-full overflow-hidden transform-gpu will-change-transform [contain:strict]"
     >
-      <video
-        className="h-full w-full object-cover"
-        poster="/bg-poster.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-      >
-        <source src="/bg.mp4" type="video/mp4" />
-      </video>
+      <BackgroundVideo />
     </div>
   );
 }
