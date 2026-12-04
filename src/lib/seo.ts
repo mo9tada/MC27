@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 
-import { BUSINESS, PHONE, SITE_URL, SOCIAL_LINKS, absoluteUrl } from "@/lib/site";
+import { BUSINESS, PHONES, SITE_URL, SOCIAL_LINKS, absoluteUrl } from "@/lib/site";
 
 export const SITE_NAME = BUSINESS.name;
 
-export const HOME_TITLE = "MC27 Coffee – Café & pâtisserie à Menzel Temime, Nabeul";
+// Both brand names go in every title: "MC27 Coffee" (on-site brand, added by
+// the layout's title template) and "Club MC27" (what people search for).
+export const HOME_TITLE = "MC27 Coffee (Club MC27) – Café & salon de thé à Menzel Temime";
 export const HOME_DESCRIPTION =
-  "Café torréfié maison, pâtisseries fraîches, petit-déjeuner, crêpes et burgers à Menzel Temime (Nabeul). Ouvert de 8h à minuit, réservez votre table en ligne.";
+  "MC27 Coffee, le Club MC27 de Menzel Temime (Nabeul) : café, salon de thé et pâtisserie. Petit-déjeuner, brunch, crêpes et burgers, ouvert 7j/7 de 8h à minuit.";
 
 // Shared social-preview image (1200×630). Kept in /public and referenced
 // explicitly, because a page that sets `openGraph` replaces its parent's
@@ -15,7 +17,7 @@ export const OG_IMAGE = {
   url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "MC27 Coffee – café & pâtisserie à Menzel Temime",
+  alt: "MC27 Coffee (Club MC27) – café, salon de thé et pâtisserie à Menzel Temime",
 };
 
 type PageMetadataInput = {
@@ -32,8 +34,9 @@ type PageMetadataInput = {
 };
 
 /**
- * Builds a page's metadata: unique title and description, canonical URL and a
- * complete Open Graph block (Twitter/X cards inherit from it).
+ * Builds a page's metadata: unique title and description, canonical URL, and
+ * complete Open Graph and Twitter/X card tags. Relative paths are resolved
+ * against metadataBase (https://clubmc27.tn) by the root layout.
  */
 export function pageMetadata({
   title,
@@ -43,6 +46,8 @@ export function pageMetadata({
   noIndex = false,
   image = OG_IMAGE,
 }: PageMetadataInput): Metadata {
+  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -52,13 +57,28 @@ export function pageMetadata({
       locale: "fr_TN",
       siteName: SITE_NAME,
       url: path,
-      title: absoluteTitle ? title : `${title} | ${SITE_NAME}`,
+      title: fullTitle,
       description,
       images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [{ url: image.url, alt: image.alt }],
     },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
   };
 }
+
+const POSTAL_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: BUSINESS.streetAddress,
+  addressLocality: BUSINESS.locality,
+  postalCode: BUSINESS.postalCode,
+  addressRegion: BUSINESS.region,
+  addressCountry: BUSINESS.countryCode,
+} as const;
 
 const ALL_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -71,18 +91,13 @@ export function businessJsonLd() {
         "@type": "CafeOrCoffeeShop",
         "@id": `${SITE_URL}/#business`,
         name: BUSINESS.name,
-        alternateName: BUSINESS.alternateName,
+        alternateName: [...BUSINESS.alternateNames],
         description: HOME_DESCRIPTION,
-        url: absoluteUrl("/"),
+        url: SITE_URL,
         logo: absoluteUrl("/mc.png"),
         image: absoluteUrl(OG_IMAGE.url),
-        telephone: PHONE.e164,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: BUSINESS.locality,
-          addressRegion: BUSINESS.region,
-          addressCountry: BUSINESS.countryCode,
-        },
+        telephone: PHONES.map((phone) => phone.e164),
+        address: POSTAL_ADDRESS,
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
@@ -92,19 +107,22 @@ export function businessJsonLd() {
             closes: BUSINESS.closes === "00:00" ? "23:59" : BUSINESS.closes,
           },
         ],
-        servesCuisine: ["Café", "Pâtisseries", "Petit-déjeuner", "Crêpes", "Burgers"],
+        servesCuisine: ["Café", "Pâtisserie", "Petit déjeuner", "Brunch", "Salon de thé"],
         priceRange: BUSINESS.priceRange,
         currenciesAccepted: "TND",
         hasMenu: absoluteUrl("/menu"),
         acceptsReservations: absoluteUrl("/reservations"),
         sameAs: SOCIAL_LINKS.map((social) => social.href),
+        // No aggregateRating on purpose: there is no verified review count in
+        // the codebase, and Google ignores (or flags) ratings a business
+        // publishes about itself. Reviews belong on the Google Business Profile.
       },
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         name: BUSINESS.name,
-        alternateName: [BUSINESS.alternateName, "MC27"],
-        url: absoluteUrl("/"),
+        alternateName: [...BUSINESS.alternateNames, "MC27"],
+        url: SITE_URL,
         inLanguage: "fr",
         publisher: { "@id": `${SITE_URL}/#business` },
       },
@@ -166,14 +184,9 @@ export function eventJsonLd(event: EventForJsonLd, { isFull }: { isFull: boolean
     location: {
       "@type": "Place",
       name: event.location || BUSINESS.name,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: BUSINESS.locality,
-        addressRegion: BUSINESS.region,
-        addressCountry: BUSINESS.countryCode,
-      },
+      address: POSTAL_ADDRESS,
     },
-    organizer: { "@type": "Organization", name: BUSINESS.name, url: absoluteUrl("/") },
+    organizer: { "@type": "Organization", name: BUSINESS.name, url: SITE_URL },
     ...(price !== null
       ? {
           offers: {

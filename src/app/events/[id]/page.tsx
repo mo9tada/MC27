@@ -21,8 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 
   return pageMetadata({
-    title: event.title,
-    description: excerpt(`${formatDate(event.date)} chez MC27 Coffee, Menzel Temime. ${event.description}`),
+    title: `${event.title} – Club MC27`,
+    description: excerpt(
+      `${formatDate(event.date)} chez MC27 Coffee (Club MC27), Menzel Temime. ${event.description}`,
+    ),
     path: `/events/${event.id}`,
     ...(event.imageUrl ? { image: { url: event.imageUrl, alt: event.title } } : {}),
   });

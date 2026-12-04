@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import ContactClient from "./contact-client";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact & questions",
+  title: "Contact, adresse & horaires – Club MC27",
   description:
-    "Une question sur nos horaires, le traiteur ou un événement privé ? Écrivez à MC27 Coffee à Menzel Temime, appelez-nous ou suivez-nous sur les réseaux sociaux.",
+    "Adresse, horaires et téléphones de MC27 Coffee (Club MC27), café, salon de thé et pâtisserie à Menzel Temime, Nabeul. Ouvert tous les jours de 8h à minuit.",
   path: "/contact",
 });
 

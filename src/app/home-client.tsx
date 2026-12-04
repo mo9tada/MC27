@@ -8,7 +8,7 @@ import { ArrowRight, Coffee, Croissant, Disc3, Clock3, MapPin, CalendarCheck } f
 import Navbar from "../components/navbar";
 import { FloatPanel } from "@/components/float-panel";
 import { buttonVariants } from "@/components/ui/button";
-import { BUSINESS } from "@/lib/site";
+import { ADDRESS_LABEL, BUSINESS } from "@/lib/site";
 
 const MotionLink = motion.create(Link);
 
@@ -43,7 +43,7 @@ const stats = [
 ];
 
 const details = [
-  { icon: MapPin, label: "Adresse", value: `${BUSINESS.locality}, ${BUSINESS.region}` },
+  { icon: MapPin, label: "Adresse", value: ADDRESS_LABEL },
   { icon: Croissant, label: "Cuisine", value: "Pâtisseries fraîches chaque jour" },
   { icon: Clock3, label: "Horaires", value: BUSINESS.hoursLabel },
 ];
@@ -135,7 +135,7 @@ export default function HomeClient() {
                   animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 />
-                <span>Café & pâtisserie · {BUSINESS.locality}</span>
+                <span>Club MC27 · Café, salon de thé & pâtisserie · {BUSINESS.locality}</span>
               </motion.div>
 
               <motion.h1
@@ -146,8 +146,8 @@ export default function HomeClient() {
               </motion.h1>
 
               <motion.p variants={heroItem} className="mt-6 max-w-2xl text-lg leading-8 text-white/85 sm:text-xl">
-                Café torréfié maison, pâtisseries et plats frais au cœur de {BUSINESS.locality}, et une table toujours
-                prête pour vous.
+                Le Club MC27 : café torréfié maison, salon de thé, pâtisseries et plats frais au cœur de{" "}
+                {BUSINESS.locality} ({BUSINESS.region}), et une table toujours prête pour vous.
               </motion.p>
               <motion.p variants={heroItem} className="mt-2 max-w-2xl text-lg leading-8 text-white/85 sm:text-xl">
                 Réservez une table, posez-nous vos questions ou tournez la roue pour gagner un cadeau.

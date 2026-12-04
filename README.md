@@ -6,7 +6,7 @@
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 
-**Live:** [mc-27.vercel.app](https://mc-27.vercel.app)
+**Live:** [clubmc27.tn](https://clubmc27.tn)
 
 The production website of MC27 Coffee, a café and pâtisserie in Menzel Temime, Tunisia: guests book tables, follow events and spin a prize wheel, and the staff run everything from an admin dashboard. I build and maintain it as the café's software developer.
 
@@ -57,7 +57,7 @@ npm run dev
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL` | Email delivery |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Web push |
 | `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Image storage |
-| `NEXT_PUBLIC_SITE_URL`, `MENU_APP_URL`, `GOOGLE_SITE_VERIFICATION` | Site configuration |
+| `NEXT_PUBLIC_SITE_URL` (local dev only), `MENU_APP_URL`, `GOOGLE_SITE_VERIFICATION` | Site configuration |
 
 ## Author
 

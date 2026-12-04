@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 export const revalidate = 3600;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Menu & prix : café, crêpes, burgers",
+  title: "Menu & prix du Club MC27, Menzel Temime",
   description:
-    "La carte complète de MC27 Coffee à Menzel Temime avec les prix : cafés, thés, mojitos, smoothies, milkshakes, crêpes, tacos, burgers et petit-déjeuner.",
+    "La carte de MC27 Coffee (Club MC27) à Menzel Temime, avec les prix : cafés, thés, pâtisseries, petit-déjeuner, mojitos, smoothies, crêpes et burgers.",
   path: "/menu",
 });
 

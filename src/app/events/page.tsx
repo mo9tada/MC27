@@ -9,9 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Événements",
+  title: "Événements au Club MC27, Menzel Temime",
   description:
-    "Dégustations, ateliers de latte art et soirées musique live chez MC27 Coffee à Menzel Temime. Découvrez les prochains événements et réservez votre place.",
+    "Dégustations, ateliers et soirées musique live chez MC27 Coffee (Club MC27), café à Menzel Temime, Nabeul. Découvrez les prochains événements et réservez.",
   path: "/events",
 });
 

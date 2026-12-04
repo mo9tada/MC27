@@ -6,9 +6,9 @@ import SpinWheelClient from "./spin-wheel-client";
 
 // A promo tool rather than a landing page: kept out of search results.
 export const metadata: Metadata = pageMetadata({
-  title: "Tournez & gagnez",
+  title: "Tournez & gagnez – Club MC27",
   description:
-    "Tournez la roue MC27 Coffee une fois par jour pour gagner une réduction, avec un bon en PDF à présenter au comptoir.",
+    "Tournez la roue MC27 Coffee (Club MC27) une fois par jour pour gagner une réduction, avec un bon en PDF à présenter au comptoir à Menzel Temime.",
   path: "/spinwheel",
   noIndex: true,
 });
