@@ -32,7 +32,7 @@ type Email = {
   html: string;
   text: string;
   /** Shown in the Resend dashboard to filter emails by kind. */
-  category: "reservation-code" | "reservation-confirmed" | "contact-reply" | "admin-alert";
+  category: "reservation-code" | "reservation-confirmed" | "contact-received" | "contact-reply" | "admin-alert";
   /** Defaults to MAIL_REPLY_TO / ADMIN_NOTIFY_EMAIL; null sends without one. */
   replyTo?: string | null;
   headers?: Record<string, string>;
@@ -138,6 +138,32 @@ export async function sendReservationConfirmedEmail(
       `Bonjour ${name}, votre table est confirmée !\n\n` +
       `Date : ${details.date}\nHeure : ${details.time}\nNombre de personnes : ${details.partySize}\n\n` +
       `Nous avons hâte de vous accueillir.`,
+  });
+}
+
+/**
+ * Acknowledges a contact-form message. It deliberately doesn't repeat the
+ * visitor's subject or message: anyone can type any address into the form, so
+ * echoing their text would let strangers send arbitrary content from our domain.
+ */
+export async function sendContactReceivedEmail(to: string, name: string) {
+  const shortName = name.slice(0, 60);
+
+  await send({
+    to,
+    category: "contact-received",
+    subject: "Nous avons bien reçu votre message – MC27 Coffee",
+    html: layout(`
+      <p>Bonjour ${escapeHtml(shortName)},</p>
+      <p>Merci d'avoir écrit au Club MC27 ! Nous avons bien reçu votre message et notre équipe vous répondra
+      par e-mail, généralement sous 24 h.</p>
+      <p>À très bientôt à Menzel Temime,<br/>— L'équipe MC27 Coffee</p>
+      <p style="color:#6b7280; font-size: 13px;">Vous n'avez rien envoyé ? Ignorez simplement cet e-mail.</p>
+    `),
+    text:
+      `Bonjour ${shortName},\n\nMerci d'avoir écrit au Club MC27 ! Nous avons bien reçu votre message et ` +
+      `notre équipe vous répondra par e-mail, généralement sous 24 h.\n\nÀ très bientôt à Menzel Temime,\n` +
+      `— L'équipe MC27 Coffee\n\nVous n'avez rien envoyé ? Ignorez simplement cet e-mail.`,
   });
 }
 
