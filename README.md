@@ -36,7 +36,7 @@ The production website of MC27 Coffee, a café and pâtisserie in Menzel Temime,
 | Data | Prisma ORM on PostgreSQL (Supabase), versioned migrations in `prisma/migrations` |
 | Mutations | Next.js Server Actions with `zod` validation on every form |
 | Admin auth | bcrypt-hashed password from the environment; session as a signed JWT (`jose`) in an `httpOnly` cookie, checked in a data-access layer |
-| Notifications | `web-push` (VAPID) for staff devices, `nodemailer` for email |
+| Notifications | `web-push` (VAPID) for staff devices, [Resend](https://resend.com) for email |
 | Documents | Vouchers generated as PDFs on the server |
 | SEO | Metadata, `sitemap.ts`, `robots.ts`, site verification |
 
@@ -54,7 +54,7 @@ npm run dev
 | `DATABASE_URL` | PostgreSQL connection string |
 | `ADMIN_PASSWORD_HASH` | bcrypt hash of the admin password |
 | `SESSION_SECRET` | Key used to sign admin session JWTs |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL` | Email delivery |
+| `RESEND_API_KEY`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL`, `MAIL_REPLY_TO` (optional) | Email delivery via Resend |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Web push |
 | `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Image storage |
 | `NEXT_PUBLIC_SITE_URL` (local dev only), `MENU_APP_URL`, `GOOGLE_SITE_VERIFICATION` | Site configuration |
