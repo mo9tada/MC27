@@ -2,7 +2,7 @@
 
 import { useActionState, type ComponentType } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { MessageCircleQuestion, CircleCheck, Phone, Share2 } from "lucide-react";
+import { MessageCircleQuestion, CircleCheck, Clock3, MapPin, Phone, Share2 } from "lucide-react";
 
 import Navbar from "@/components/navbar";
 import VideoBackground from "@/components/video-background";
@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { PHONE, SOCIAL_LINKS } from "@/lib/site";
+import { ADDRESS_LABEL, BUSINESS, PHONES, SOCIAL_LINKS } from "@/lib/site";
 
 import { submitContactMessage } from "./actions";
 
@@ -58,10 +58,8 @@ const icons: Record<string, ComponentType<{ className?: string }>> = {
   TikTok: TikTokIcon,
 };
 
-const socials: { label: string; handle: string; href: string; Icon: ComponentType<{ className?: string }> }[] = [
-  ...SOCIAL_LINKS.map((social) => ({ ...social, Icon: icons[social.label] ?? Share2 })),
-  { label: "Téléphone", handle: PHONE.label, href: PHONE.href, Icon: Phone },
-];
+const socials: { label: string; handle: string; href: string; Icon: ComponentType<{ className?: string }> }[] =
+  SOCIAL_LINKS.map((social) => ({ ...social, Icon: icons[social.label] ?? Share2 }));
 
 export default function ContactClient() {
   const [state, formAction, isPending] = useActionState(submitContactMessage, undefined);
@@ -80,12 +78,65 @@ export default function ContactClient() {
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white/80 backdrop-blur">
             <span className="size-2 rounded-full bg-[#c58d5a]" />
-            <span>MC27 Coffee — Questions</span>
+            <span>Club MC27 — MC27 Coffee</span>
           </div>
-          <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">Questions & réponses</h1>
+          <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">Contact & horaires</h1>
           <p className="mt-3 text-white/70">
-            Posez-nous toutes vos questions — horaires, traiteur, événements privés. Notre équipe répond par e-mail.
+            Retrouvez le Club MC27 à {BUSINESS.locality}, appelez-nous ou posez-nous vos questions — traiteur,
+            événements privés. Notre équipe répond par e-mail.
           </p>
+        </motion.div>
+
+        {/* Name, address, hours and phones as plain server-rendered text: the
+            same details as the JSON-LD, so Google can match the two. */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-8"
+        >
+        <FloatPanel glow="amber">
+          <p className="text-sm text-[#c58d5a]">Café, salon de thé & pâtisserie</p>
+          <h2 className="font-heading mt-1 flex items-center gap-2 text-xl text-white">
+            <MapPin className="size-5 text-[#c58d5a]" />
+            Infos pratiques
+          </h2>
+
+          <dl className="mt-6 space-y-4 text-sm">
+            <div className="flex items-start gap-3">
+              <dt className="flex w-24 shrink-0 items-center gap-1.5 text-white/60">
+                <MapPin className="size-4" /> Adresse
+              </dt>
+              <dd className="text-white">
+                {BUSINESS.name} (Club MC27)
+                <br />
+                {ADDRESS_LABEL}, Tunisie
+              </dd>
+            </div>
+            <div className="flex items-start gap-3">
+              <dt className="flex w-24 shrink-0 items-center gap-1.5 text-white/60">
+                <Clock3 className="size-4" /> Horaires
+              </dt>
+              <dd className="text-white">{BUSINESS.hoursLabel}</dd>
+            </div>
+            <div className="flex items-start gap-3">
+              <dt className="flex w-24 shrink-0 items-center gap-1.5 text-white/60">
+                <Phone className="size-4" /> Téléphone
+              </dt>
+              <dd className="flex flex-col gap-1">
+                {PHONES.map((phone) => (
+                  <a
+                    key={phone.e164}
+                    href={phone.href}
+                    className="text-white tabular-nums underline-offset-4 hover:text-[#c58d5a] hover:underline"
+                  >
+                    {phone.label}
+                  </a>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </FloatPanel>
         </motion.div>
 
         <motion.div

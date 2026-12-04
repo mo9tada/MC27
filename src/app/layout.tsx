@@ -27,6 +27,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // https://clubmc27.tn in every production build (see src/lib/site.ts), so
+  // canonical URLs, og:url and og:image never point at *.vercel.app or www.
   metadataBase: new URL(SITE_URL),
   title: {
     default: HOME_TITLE,
@@ -34,6 +36,12 @@ export const metadata: Metadata = {
   },
   description: HOME_DESCRIPTION,
   applicationName: SITE_NAME,
+  // Pages that must stay out of Google (admin, spin wheels) override this.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
     type: "website",
     locale: "fr_TN",
@@ -44,6 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
   },
   // Google Search Console ownership check: paste the code from the
   // "HTML tag" method into GOOGLE_SITE_VERIFICATION on Vercel.

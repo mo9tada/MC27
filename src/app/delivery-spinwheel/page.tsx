@@ -6,9 +6,9 @@ import SpinWheelClient from "../spinwheel/spin-wheel-client";
 
 // A promo tool rather than a landing page: kept out of search results.
 export const metadata: Metadata = pageMetadata({
-  title: "Roue de la livraison",
+  title: "Roue de la livraison – Club MC27",
   description:
-    "Vous commandez en livraison chez MC27 Coffee ? Tournez la roue une fois par jour pour gagner la livraison gratuite, une boisson offerte ou une remise.",
+    "Vous commandez en livraison chez MC27 Coffee (Club MC27) ? Tournez la roue une fois par jour : livraison gratuite, boisson offerte ou remise à gagner.",
   path: "/delivery-spinwheel",
   noIndex: true,
 });
